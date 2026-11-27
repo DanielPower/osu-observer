@@ -3,7 +3,7 @@ import { Cross2Icon } from "@radix-ui/react-icons";
 import { Slider } from "./ui/Slider";
 import { Select } from "./ui/Select";
 import { Toggle } from "./ui/Toggle";
-import type { PlayerSettings } from "../hooks/usePlayerSettings";
+import { resolveSkin, type PlayerSettings } from "../hooks/usePlayerSettings";
 
 const SPEED_OPTIONS = [0.5, 0.75, 1, 1.5, 2];
 
@@ -88,7 +88,7 @@ export function OptionsPopup({
             <Select
               id="skin-select"
               label="Skin"
-              value={skins.some((s) => s.id === settings.skin) ? settings.skin : "default"}
+              value={resolveSkin(settings.skin, skins)}
               container={portalContainer}
               onChange={(skin) => onChange({ skin })}
               options={skins.map(({ id, name }) => ({ value: id, label: name }))}

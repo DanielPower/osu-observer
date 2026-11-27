@@ -7,9 +7,16 @@ export type PlayerSettings = {
   playbackSpeed: number;
   useBeatmapComboColors: boolean;
   cursorAnalysis: boolean;
-  /** Skin id from skins.json; an id that no longer exists falls back to "default". */
+  /** Skin id from skins.json; an id that no longer exists falls back to DEFAULT_SKIN. */
   skin: string;
 };
+
+export const DEFAULT_SKIN = "varv";
+
+// The bundled "default" skin is always ingested, so it's the last resort if DEFAULT_SKIN isn't.
+export function resolveSkin(id: string, skins: { id: string }[]): string {
+  return [id, DEFAULT_SKIN].find((candidate) => skins.some((s) => s.id === candidate)) ?? "default";
+}
 
 export const DEFAULT_PLAYER_SETTINGS: PlayerSettings = {
   musicVolume: 0.5,
@@ -18,7 +25,7 @@ export const DEFAULT_PLAYER_SETTINGS: PlayerSettings = {
   playbackSpeed: 1,
   useBeatmapComboColors: true,
   cursorAnalysis: false,
-  skin: "default",
+  skin: DEFAULT_SKIN,
 };
 
 export const PLAYBACK_SPEEDS = [0.25, 0.5, 0.75, 1, 1.5, 2];

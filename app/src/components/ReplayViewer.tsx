@@ -9,7 +9,7 @@ import { HitDetails } from "./HitDetails";
 import { OptionsPopup } from "./OptionsPopup";
 import { useReplaySetup } from "../hooks/useReplaySetup";
 import { stepTo, useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
-import { usePlayerSettings } from "../hooks/usePlayerSettings";
+import { resolveSkin, usePlayerSettings } from "../hooks/usePlayerSettings";
 import type { JudgementMark } from "../lib/score-summary";
 
 // osu! default combo colors, used only if neither the selected skin nor the
@@ -88,8 +88,7 @@ export function ReplayViewer({
     update: updateSettings,
     reset: resetSettings,
   } = usePlayerSettings();
-  // A stored skin that has since been removed falls back to the default.
-  const skin = skins.some((s) => s.id === settings.skin) ? settings.skin : "default";
+  const skin = resolveSkin(settings.skin, skins);
 
   // Cursor analysis isn't remembered: it starts off for every replay, including when
   // navigating from one score to another without the viewer remounting.
